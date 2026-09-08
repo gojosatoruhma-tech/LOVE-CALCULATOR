@@ -11,57 +11,30 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
         }
 
         body {
             min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff4d8d, #8e44ad);
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-
-            background:
-                radial-gradient(circle at top, #ffb6d9, transparent 40%),
-                linear-gradient(135deg, #ff5f9e, #8e44ad);
+            padding: 25px 15px;
+            overflow-x: hidden;
         }
 
-        /* Floating hearts */
         .heart {
-            position: absolute;
+            position: fixed;
             bottom: -50px;
             font-size: 25px;
-            animation: float 8s linear infinite;
+            animation: floatUp linear infinite;
             opacity: 0.7;
+            pointer-events: none;
         }
 
-        .heart:nth-child(1) {
-            left: 10%;
-            animation-delay: 1s;
-        }
-
-        .heart:nth-child(2) {
-            left: 25%;
-            animation-delay: 3s;
-        }
-
-        .heart:nth-child(3) {
-            left: 50%;
-            animation-delay: 0s;
-        }
-
-        .heart:nth-child(4) {
-            left: 70%;
-            animation-delay: 2s;
-        }
-
-        .heart:nth-child(5) {
-            left: 90%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0% {
+        @keyframes floatUp {
+            from {
                 transform: translateY(0) rotate(0deg);
                 opacity: 0;
             }
@@ -70,89 +43,104 @@
                 opacity: 0.8;
             }
 
-            100% {
+            to {
                 transform: translateY(-110vh) rotate(360deg);
                 opacity: 0;
             }
         }
 
         .container {
-            width: 90%;
+            width: 100%;
             max-width: 500px;
-            padding: 30px;
+            padding: 30px 25px;
             border-radius: 25px;
-
-            background: rgba(255,255,255,0.18);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             backdrop-filter: blur(15px);
-
-            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-
-            color: white;
-            text-align: center;
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
         }
 
         h1 {
-            font-size: 38px;
-            margin-bottom: 8px;
+            text-align: center;
+            color: white;
+            font-size: 35px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.7);
         }
 
         .subtitle {
+            text-align: center;
+            color: white;
             margin-bottom: 25px;
-            opacity: 0.9;
+            font-size: 15px;
         }
 
-        .person {
-            background: rgba(255,255,255,0.15);
-            padding: 18px;
-            border-radius: 18px;
-            margin-bottom: 15px;
+        .section {
+            margin-bottom: 20px;
         }
 
-        h2 {
-            margin-bottom: 12px;
+        label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 8px;
         }
 
         input,
         select {
             width: 100%;
-            padding: 13px;
-            margin: 7px 0;
+            padding: 14px;
             border: none;
             border-radius: 12px;
             outline: none;
             font-size: 16px;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus,
+        select:focus {
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
         }
 
         .consent {
-            text-align: left;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+            color: white;
             font-size: 13px;
-            margin: 15px 0;
+            line-height: 1.4;
         }
 
         .consent input {
             width: auto;
-            margin-right: 7px;
+            margin-top: 3px;
+            transform: scale(1.2);
         }
 
         button {
             width: 100%;
             padding: 15px;
             border: none;
-            border-radius: 15px;
-
+            border-radius: 14px;
             background: white;
-            color: #e84393;
-
+            color: #d63384;
             font-size: 18px;
             font-weight: bold;
-
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
         button:hover {
-            transform: scale(1.04);
+            transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         button:disabled {
@@ -161,27 +149,28 @@
             transform: none;
         }
 
-        #result {
-            display: none;
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 20px;
-            background: rgba(255,255,255,0.2);
-        }
-
-        #percentage {
-            font-size: 60px;
-            font-weight: bold;
-            margin: 10px;
-        }
-
-        #message {
-            font-size: 18px;
-        }
-
         #status {
-            margin-top: 12px;
+            text-align: center;
+            color: white;
+            margin-top: 15px;
             font-size: 14px;
+            min-height: 20px;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                align-items: flex-start;
+                padding-top: 20px;
+            }
+
+            .container {
+                padding: 25px 18px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
         }
     </style>
 </head>
@@ -189,103 +178,87 @@
 <body>
 
     <!-- Floating hearts -->
-    <div class="heart">❤️</div>
-    <div class="heart">💗</div>
-    <div class="heart">💕</div>
-    <div class="heart">💖</div>
-    <div class="heart">💘</div>
+    <div class="heart" style="left:5%; animation-duration:8s;">❤️</div>
+    <div class="heart" style="left:20%; animation-duration:11s; animation-delay:2s;">💕</div>
+    <div class="heart" style="left:40%; animation-duration:9s; animation-delay:1s;">💗</div>
+    <div class="heart" style="left:60%; animation-duration:12s; animation-delay:3s;">💖</div>
+    <div class="heart" style="left:80%; animation-duration:10s; animation-delay:1s;">❤️</div>
+    <div class="heart" style="left:90%; animation-duration:13s; animation-delay:4s;">💞</div>
 
-    <div class="container">
+    <main class="container">
 
-        <h1>❤️ Love Calculator</h1>
+        <h1>❤️ Love Calculator ❤️</h1>
 
         <p class="subtitle">
-            Let's discover your love compatibility!
+            Enter the details below and discover your fun love percentage!
         </p>
 
-        <div class="person">
+        <form id="loveForm">
 
-            <h2>👤 You</h2>
+            <div class="section">
+                <label for="yourName">Your Name</label>
+                <input
+                    type="text"
+                    id="yourName"
+                    maxlength="50"
+                    autocomplete="name"
+                    placeholder="Enter your name"
+                    required
+                >
+            </div>
 
-            <input
-                type="text"
-                id="yourName"
-                placeholder="Your name"
-            >
+            <div class="section">
+                <label for="yourGender">Your Gender</label>
+                <select id="yourGender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-            <select id="yourGender">
-                <option value="">Select gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-                <option value="Prefer not to say">
-                    Prefer not to say
-                </option>
-            </select>
+            <div class="section">
+                <label for="crushName">Crush's Name</label>
+                <input
+                    type="text"
+                    id="crushName"
+                    maxlength="50"
+                    placeholder="Enter crush's name"
+                    required
+                >
+            </div>
 
-        </div>
+            <div class="section">
+                <label for="crushGender">Crush's Gender</label>
+                <select id="crushGender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
 
-        <div class="person">
-
-            <h2>💘 Your Crush</h2>
-
-            <input
-                type="text"
-                id="crushName"
-                placeholder="Your crush's name"
-            >
-
-            <select id="crushGender">
-                <option value="">Select gender</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-                <option value="Other">Other</option>
-                <option value="Prefer not to say">
-                    Prefer not to say
-                </option>
-            </select>
-
-        </div>
-
-        <div class="consent">
-
-            <label>
-                <input type="checkbox" id="consent">
-
-                Are you sure this information
-                is correct
+            <label class="consent">
+                <input type="checkbox" id="consent" required>
+                <span>
+                   Are you sure this information is right?
+                </span>
             </label>
 
-        </div>
+            <button type="submit" id="calculateBtn">
+                Calculate ❤️
+            </button>
 
-        <button id="calculateButton" onclick="calculateLove()">
-            💕 Calculate Love 💕
-        </button>
+            <p id="status"></p>
 
-        <div id="status"></div>
+        </form>
 
-        <div id="result">
+    </main>
 
-            <div id="names"></div>
-
-            <div id="percentage"></div>
-
-            <div id="message"></div>
-
-        </div>
-
-    </div>
-
-
-    <!-- Supabase JavaScript library -->
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
-
-        /* ================================
-           SUPABASE CONNECTION
-           ================================ */
-
         const SUPABASE_URL =
             "https://azoeyftmpdhgzpidgnqd.supabase.co";
 
@@ -298,212 +271,98 @@
                 SUPABASE_KEY
             );
 
+        const form = document.getElementById("loveForm");
+        const button = document.getElementById("calculateBtn");
+        const status = document.getElementById("status");
 
-        /* ================================
-           LOVE CALCULATOR
-           ================================ */
+        function calculatePercentage(name1, name2) {
+            const combined =
+                (name1 + name2).toLowerCase().replace(/\s/g, "");
 
-        async function calculateLove() {
+            let total = 0;
+
+            for (let i = 0; i < combined.length; i++) {
+                total += combined.charCodeAt(i) * (i + 1);
+            }
+
+            return total % 101;
+        }
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
 
             const yourName =
-                document.getElementById("yourName")
-                .value
-                .trim();
+                document.getElementById("yourName").value.trim();
 
             const yourGender =
-                document.getElementById("yourGender")
-                .value;
+                document.getElementById("yourGender").value;
 
             const crushName =
-                document.getElementById("crushName")
-                .value
-                .trim();
+                document.getElementById("crushName").value.trim();
 
             const crushGender =
-                document.getElementById("crushGender")
-                .value;
+                document.getElementById("crushGender").value;
 
             const consent =
-                document.getElementById("consent")
-                .checked;
+                document.getElementById("consent").checked;
 
-            const button =
-                document.getElementById("calculateButton");
-
-            const status =
-                document.getElementById("status");
-
-
-            /* Check fields */
-
-            if (
-                !yourName ||
-                !yourGender ||
-                !crushName ||
-                !crushGender
-            ) {
-
-                alert(
-                    "Please fill in all the fields ❤️"
-                );
-
+            if (!yourName || !yourGender || !crushName || !crushGender) {
+                status.textContent = "Please fill in all fields.";
                 return;
             }
-
-
-            /* Check consent */
 
             if (!consent) {
-
-                alert(
-                    "Are you sure?."
-                );
-
+                status.textContent =
+                    "Please give consent before continuing.";
                 return;
             }
 
-
-            /* Disable button while saving */
+            const percentage =
+                calculatePercentage(yourName, crushName);
 
             button.disabled = true;
-
-            button.textContent = "Saving... ❤️";
-
+            button.textContent = "Calculating...";
             status.textContent = "";
 
+            try {
+                const { error } = await supabaseClient
+                    .from("love_calculations")
+                    .insert([
+                        {
+                            your_name: yourName,
+                            your_gender: yourGender,
+                            crush_name: crushName,
+                            crush_gender: crushGender
+                        }
+                    ]);
 
-            /* ================================
-               SAVE DATA TO SUPABASE
-               ================================ */
+                if (error) {
+                    console.error("Supabase error:", error);
+                    throw error;
+                }
 
-            const { error } =
-                await supabaseClient
-                .from("love_calculations")
-                .insert([
-                    {
-                        your_name: yourName,
-                        your_gender: yourGender,
-                        crush_name: crushName,
-                        crush_gender: crushGender
-                    }
-                ]);
+                sessionStorage.setItem(
+                    "loveResult",
+                    JSON.stringify({
+                        yourName: yourName,
+                        crushName: crushName,
+                        percentage: percentage
+                    })
+                );
 
+                window.location.href = "result.html";
 
-            /* If database gives an error */
-
-            if (error) {
+            } catch (error) {
 
                 console.error(error);
 
                 status.textContent =
-                    "Could not save the information. Please try again.";
+                    "Something went wrong. Please try again.";
 
                 button.disabled = false;
-
-                button.textContent =
-                    "💕 Calculate Love 💕";
-
-                return;
+                button.textContent = "Calculate ❤️";
             }
-
-
-            /* Successfully saved */
-
-            status.textContent =
-                "Saved successfully! ❤️";
-
-
-            /* ================================
-               CALCULATE LOVE
-               ================================ */
-
-            let combined =
-                yourName.toLowerCase() +
-                crushName.toLowerCase();
-
-            let score = 0;
-
-
-            for (
-                let i = 0;
-                i < combined.length;
-                i++
-            ) {
-
-                score +=
-                    combined.charCodeAt(i);
-
-            }
-
-
-            let percentage =
-                score % 101;
-
-
-            /* Display names */
-
-            document.getElementById("names")
-                .innerHTML =
-                `${yourName} ❤️ ${crushName}`;
-
-
-            /* Display percentage */
-
-            document.getElementById("percentage")
-                .innerHTML =
-                percentage + "%";
-
-
-            /* Display message */
-
-            if (percentage >= 80) {
-
-                document.getElementById("message")
-                    .innerHTML =
-                    "💖 Amazing match! The chemistry is strong!";
-
-            }
-
-            else if (percentage >= 60) {
-
-                document.getElementById("message")
-                    .innerHTML =
-                    "💕 Pretty good match! Something special might be there.";
-
-            }
-
-            else if (percentage >= 40) {
-
-                document.getElementById("message")
-                    .innerHTML =
-                    "💗 There might be a little spark!";
-
-            }
-
-            else {
-
-                document.getElementById("message")
-                    .innerHTML =
-                    "❤️ Don't give up! Love isn't determined by a calculator.";
-
-            }
-
-
-            /* Show result */
-
-            document.getElementById("result")
-                .style.display = "block";
-
-
-            /* Enable button again */
-
-            button.disabled = false;
-
-            button.textContent =
-                "💕 Calculate Love 💕";
-
-        }
-
+        });
     </script>
 
 </body>
