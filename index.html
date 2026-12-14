@@ -263,16 +263,19 @@
                     SUPABASE_KEY
                 );
 
-                const { error } = await supabaseClient
+                const { data, error } = await supabaseClient
                     .from("love_calculations")
                     .insert([{
                         your_name: yourName,
                         your_gender: yourGender,
                         crush_name: crushName,
                         crush_gender: crushGender,
-                        percentage: percentage
-                    }]);
+                        percentage: Number(percentage)
+                    }])
+                    .select();
 
+                console.log("Supabase data:", data);
+                console.log("Supabase error:", error);
                 if (error) {
                     throw error;
                 }
