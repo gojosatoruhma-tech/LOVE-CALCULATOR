@@ -272,15 +272,13 @@
                         crush_gender: crushGender,
                         percentage: Number(percentage)
                     }])
-                    .select();
+                    if (error) {
+                        console.error("Supabase error:", error);
+                        throw error;
+                    }
 
-                console.log("Supabase data:", data);
-                console.log("Supabase error:", error);
-                if (error) {
-                    throw error;
-                }
-
-                sessionStorage.setItem("loveSaveStatus", "saved");
+                    console.log("Saved successfully!");
+    
             } catch (error) {
                 console.error("Supabase save error:", error);
                 sessionStorage.setItem("loveSaveStatus", "not-saved");
