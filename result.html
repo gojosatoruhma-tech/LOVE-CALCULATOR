@@ -3,15 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Your Love Result ❤️</title>
-
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             min-height: 100vh;
@@ -34,19 +28,9 @@
         }
 
         @keyframes floatUp {
-            from {
-                transform: translateY(0) rotate(0deg);
-                opacity: 0;
-            }
-
-            20% {
-                opacity: 0.8;
-            }
-
-            to {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
+            from { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
         }
 
         .result-box {
@@ -71,15 +55,8 @@
             text-shadow: 0 0 15px rgba(255,255,255,0.7);
         }
 
-        .names {
-            color: white;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .names span {
-            font-weight: bold;
-        }
+        .names { color: white; font-size: 20px; margin-bottom: 20px; }
+        .names span { font-weight: bold; }
 
         .percentage {
             color: white;
@@ -93,7 +70,14 @@
             color: white;
             font-size: 18px;
             line-height: 1.5;
-            margin: 15px 0 30px;
+            margin: 15px 0 25px;
+        }
+
+        .save-note {
+            color: white;
+            font-size: 12px;
+            line-height: 1.4;
+            margin-bottom: 20px;
         }
 
         .again {
@@ -113,21 +97,12 @@
         }
 
         @media (max-width: 500px) {
-            .result-box {
-                padding: 30px 18px;
-            }
-
-            h1 {
-                font-size: 28px;
-            }
-
-            .percentage {
-                font-size: 65px;
-            }
+            .result-box { padding: 30px 18px; }
+            h1 { font-size: 28px; }
+            .percentage { font-size: 65px; }
         }
     </style>
 </head>
-
 <body>
 
     <div class="heart" style="left:5%; animation-duration:8s;">❤️</div>
@@ -138,7 +113,6 @@
     <div class="heart" style="left:90%; animation-duration:13s; animation-delay:4s;">💞</div>
 
     <main class="result-box">
-
         <h1>💖 Your Result 💖</h1>
 
         <div class="names">
@@ -147,98 +121,82 @@
             <span id="crushName"></span>
         </div>
 
-        <div class="percentage" id="percentage">
-            0%
-        </div>
+        <div class="percentage" id="percentage">0%</div>
 
-        <div class="message" id="message">
-            Calculating your result...
-        </div>
+        <div class="message" id="message">Calculating your result...</div>
+        <p class="save-note" id="saveNote"></p>
 
-        <a class="again" href="index.html">
-            Calculate Again ❤️
-        </a>
-
+        <a class="again" href="index.html">Calculate Again ❤️</a>
     </main>
 
     <script>
-        const storedResult =
-            sessionStorage.getItem("loveResult");
+        const storedResult = sessionStorage.getItem("loveResult");
 
         if (!storedResult) {
             window.location.replace("index.html");
         } else {
-
             try {
+                const result = JSON.parse(storedResult);
+                const finalPercentage = Number(result.percentage);
 
-                const result =
-                    JSON.parse(storedResult);
+                if (
+                    typeof result.yourName !== "string" ||
+                    typeof result.crushName !== "string" ||
+                    !Number.isFinite(finalPercentage) ||
+                    finalPercentage < 0 ||
+                    finalPercentage > 100
+                ) {
+                    throw new Error("Invalid result data.");
+                }
 
-                document.getElementById("yourName").textContent =
-                    result.yourName;
+                document.getElementById("yourName").textContent = result.yourName;
+                document.getElementById("crushName").textContent = result.crushName;
 
-                document.getElementById("crushName").textContent =
-                    result.crushName;
-
-                const finalPercentage =
-                    Number(result.percentage);
-
-                const percentageElement =
-                    document.getElementById("percentage");
-
-                const messageElement =
-                    document.getElementById("message");
+                const percentageElement = document.getElementById("percentage");
+                const messageElement = document.getElementById("message");
+                const saveNote = document.getElementById("saveNote");
 
                 let current = 0;
 
-                const animation =
-                    setInterval(function() {
-
-                        if (current >= finalPercentage) {
-                            clearInterval(animation);
-
-                            percentageElement.textContent =
-                                finalPercentage + "%";
-
-                            setMessage(finalPercentage);
-                            return;
-                        }
-
-                        current++;
-
-                        percentageElement.textContent =
-                            current + "%";
-
-                    }, 20);
-
                 function setMessage(value) {
-
                     if (value >= 90) {
-                        messageElement.textContent =
-                            "Wow! That's an incredibly high match! 💖";
+                        messageElement.textContent = "Wow! That's an incredibly high match! 💖";
                     } else if (value >= 70) {
-                        messageElement.textContent =
-                            "Looks like you two could be a great match! 💕";
+                        messageElement.textContent = "Looks like you two could be a great match! 💕";
                     } else if (value >= 50) {
-                        messageElement.textContent =
-                            "There might be some chemistry here! 💗";
+                        messageElement.textContent = "There might be some chemistry here! 💗";
                     } else if (value >= 30) {
-                        messageElement.textContent =
-                            "Maybe there's a little spark! ✨";
+                        messageElement.textContent = "Maybe there's a little spark! ✨";
                     } else {
-                        messageElement.textContent =
-                            "The calculator says it's complicated! 😄";
+                        messageElement.textContent = "The calculator says it's complicated! 😄";
                     }
                 }
 
+                const animation = setInterval(function() {
+                    if (current >= finalPercentage) {
+                        clearInterval(animation);
+                        percentageElement.textContent = finalPercentage + "%";
+                        setMessage(finalPercentage);
+                        return;
+                    }
+
+                    current++;
+                    percentageElement.textContent = current + "%";
+                }, 20);
+
+                const saveStatus = sessionStorage.getItem("loveSaveStatus");
+
+                if (saveStatus === "saved") {
+                    saveNote.textContent = "Your entry was saved successfully.";
+                } else {
+                    saveNote.textContent = "Your result is ready. The entry could not be saved to the database.";
+                }
+
             } catch (error) {
-
-                console.error(error);
-
+                console.error("Result page error:", error);
                 window.location.replace("index.html");
             }
         }
     </script>
-
 </body>
 </html>
