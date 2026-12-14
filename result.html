@@ -186,12 +186,6 @@
 
                 const saveStatus = sessionStorage.getItem("loveSaveStatus");
 
-                if (saveStatus === "saved") {
-                    saveNote.textContent = "Your entry was saved successfully.";
-                } else {
-                    saveNote.textContent = "Your result is ready. The entry could not be saved to the database.";
-                }
-
             } catch (error) {
                 console.error("Result page error:", error);
                 window.location.replace("index.html");
